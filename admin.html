@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0B1E3D" />
-  <title>Admin | Planet Boletos</title>
+  <title>Admin | Planet Tickets</title>
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="theme-color" content="#0B1E3D" />
   <meta name="color-scheme" content="light" />
@@ -772,13 +772,96 @@
     }
 
   </style>
+<style>
+    /* ===== LOGO DINAMICO Planet Tickets ===== */
+    .logo {
+      display: flex !important;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .logo-icon-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #1a2744 0%, #0b1e3d 100%);
+      border: 2.5px solid rgba(255,255,255,0.85);
+      box-shadow:
+        0 0 0 3px rgba(196, 30, 58, 0.35),
+        0 6px 18px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    .logo-icon {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      color: #fff;
+      opacity: 0;
+      transform: scale(0.7) rotate(-12deg);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .logo-icon.active {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+    .logo-icon.i-music { color: #fbbf24; }
+    .logo-icon.i-sport { color: #f87171; }
+    .logo-icon.i-theater { color: #a78bfa; }
+    .logo .logo-text {
+      display: inline !important;
+      font-family: 'Outfit', 'Segoe UI', sans-serif;
+      font-size: 1.28rem !important;
+      font-weight: 800;
+      color: #fff !important;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .logo .logo-text span {
+      color: #C41E3A !important;
+    }
+    .footer-logo-dynamic {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .footer-logo-dynamic .logo-icon-wrap {
+      width: 44px;
+      height: 44px;
+    }
+    .footer-logo-dynamic .logo-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .footer-logo-dynamic .logo-text span { color: #C41E3A; }
+    @media (max-width: 480px) {
+      .logo-icon-wrap { width: 40px; height: 40px; }
+      .logo-icon { font-size: 1.05rem; }
+      .logo .logo-text { font-size: 1.05rem !important; }
+    }
+
+    .sidebar-brand .logo-icon-wrap { width: 40px; height: 40px; }
+    .login-box .logo-icon-wrap { width: 56px; height: 56px; margin: 0 auto 14px; }
+    .login-box .logo-icon { font-size: 1.4rem; }
+</style>
 </head>
 <body>
 
   <!-- LOGIN -->
   <div class="login-screen" id="loginScreen">
     <div class="login-box">
-      <img src="planet-boletos.png" alt="Planet Boletos" width="40" height="40" decoding="async" fetchpriority="high" />
+              <span class="logo-icon-wrap" style="margin:0 auto 12px;" aria-hidden="true">
+          <span class="logo-icon i-music active" data-logo-i="0"><i class="fas fa-music"></i></span>
+          <span class="logo-icon i-sport" data-logo-i="1"><i class="fas fa-baseball-ball"></i></span>
+          <span class="logo-icon i-theater" data-logo-i="2"><i class="fas fa-theater-masks"></i></span>
+        </span>
       <h1>Panel de Administración</h1>
       <p>Ingresa tus credenciales para continuar</p>
       <div class="login-error" id="loginError">Usuario o contraseña incorrectos</div>
@@ -805,9 +888,13 @@
   <div class="admin-layout" id="adminApp" style="display:none;">
     <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand">
-        <img src="planet-boletos.png" alt="" />
-        <span>Planet <b>Boletos</b></span>
+            <div class="sidebar-brand">
+        <span class="logo-icon-wrap" aria-hidden="true">
+          <span class="logo-icon i-music active" data-logo-i="0"><i class="fas fa-music"></i></span>
+          <span class="logo-icon i-sport" data-logo-i="1"><i class="fas fa-baseball-ball"></i></span>
+          <span class="logo-icon i-theater" data-logo-i="2"><i class="fas fa-theater-masks"></i></span>
+        </span>
+        <span>Planet <b>Tickets</b></span>
       </div>
       <button class="nav-item active" data-section="dashboard">
         <i class="fas fa-chart-line"></i> Dashboard
@@ -1070,7 +1157,7 @@
           <div class="panel-body">
             <p style="margin-bottom:16px;color:var(--gray-600);font-size:0.95rem;">
               Cuando un cliente sube su <strong>comprobante de pago</strong>, se guarda en Drive
-              (<em>Planet Boletos / Comprobantes</em>) y puedes recibir un correo con el enlace.
+              (<em>Planet Tickets / Comprobantes</em>) y puedes recibir un correo con el enlace.
             </p>
             <label style="display:flex;align-items:center;gap:10px;font-weight:500;margin-bottom:14px;cursor:pointer;">
               <input type="checkbox" id="adminNotifyDrive" checked />
@@ -1092,7 +1179,7 @@
             <p id="driveNotifyStatus" style="margin-top:12px;font-size:0.88rem;color:var(--gray-600);"></p>
             <p id="drivePermStatus" style="margin-top:8px;font-size:0.88rem;display:none;"></p>
             <div style="margin-top:16px;padding:14px;background:var(--gray-100);border-radius:10px;font-size:0.85rem;color:var(--gray-600);">
-              <strong>Carpeta en Drive:</strong> <code>Planet Boletos → Comprobantes</code><br>
+              <strong>Carpeta en Drive:</strong> <code>Planet Tickets → Comprobantes</code><br>
               El correo incluye folio, cliente, total y botón <em>Ver comprobante en Drive</em>.
             </div>
           </div>
@@ -1109,7 +1196,7 @@
             <div class="form-grid" style="margin-bottom:24px;">
               <div class="form-group">
                 <label>Nombre del remitente</label>
-                <input type="text" id="emailFromName" placeholder="Planet Boletos" />
+                <input type="text" id="emailFromName" placeholder="Planet Tickets" />
               </div>
               <div class="form-group">
                 <label>Email / WhatsApp de contacto (en el correo)</label>
@@ -1121,15 +1208,15 @@
             <div class="form-grid" style="margin-bottom:24px;">
               <div class="form-group">
                 <label>Solicitud recibida (en proceso)</label>
-                <input type="text" id="subjRecibida" placeholder="Planet Boletos – Recibimos tu solicitud · {FOLIO}" />
+                <input type="text" id="subjRecibida" placeholder="Planet Tickets – Recibimos tu solicitud · {FOLIO}" />
               </div>
               <div class="form-group">
                 <label>Boleto autorizado (+ QR)</label>
-                <input type="text" id="subjAutorizado" placeholder="Planet Boletos – Tu boleto autorizado · {FOLIO}" />
+                <input type="text" id="subjAutorizado" placeholder="Planet Tickets – Tu boleto autorizado · {FOLIO}" />
               </div>
               <div class="form-group">
                 <label>Compra rechazada</label>
-                <input type="text" id="subjRechazado" placeholder="Planet Boletos – No pudimos autorizar tu compra · {FOLIO}" />
+                <input type="text" id="subjRechazado" placeholder="Planet Tickets – No pudimos autorizar tu compra · {FOLIO}" />
               </div>
             </div>
 
@@ -1733,6 +1820,12 @@
               <input type="text" value="${ev.ciudad || ''}" data-field="ciudad" data-idx="${i}" onchange="updateMusic(this)" />
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Organizador del evento</label>
+              <input type="text" value="${(ev.organizador || '').replace(/"/g, '&quot;')}" data-field="organizador" data-idx="${i}" onchange="updateMusic(this)"
+                placeholder="Ej. Feria del Carbón · Minas de Barroterán, Coahuila" />
+              <small style="color:var(--gray-600);font-size:0.75rem;">Se muestra en la tarjeta del evento en el sitio público.</small>
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
               <label>Imagen del evento</label>
               <div class="img-upload-box">
                 <div class="img-upload-row">
@@ -1954,6 +2047,11 @@
             <div class="form-group">
               <label>Ciudad</label>
               <input type="text" value="${ev.ciudad || ''}" data-field="ciudad" data-idx="${i}" onchange="updateSport(this)" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label>Organizador del evento</label>
+              <input type="text" value="${(ev.organizador || '').replace(/"/g, '&quot;')}" data-field="organizador" data-idx="${i}" onchange="updateSport(this)"
+                placeholder="Ej. Liga de Béisbol · Ayuntamiento" />
             </div>
             <div class="form-group" style="grid-column: 1 / -1;">
               <label>Imagen / logo del equipo</label>
@@ -2398,7 +2496,7 @@
       const qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=' + encodeURIComponent(folio);
       const total = formatMoney(order.total || 0);
       return (
-        '✅ *Planet Boletos – Boleto autorizado*\n\n' +
+        '✅ *Planet Tickets – Boleto autorizado*\n\n' +
         'Hola ' + (order.nombre || 'Cliente') + ', tu pago fue autorizado.\n\n' +
         '*Folio:* ' + folio + '\n' +
         '*Evento:* ' + (order.evento || '') + '\n' +
@@ -2406,7 +2504,7 @@
         '*Total:* ' + total + '\n\n' +
         '📱 *Código QR de acceso:*\n' + qrUrl + '\n\n' +
         'Presenta este folio o el código QR en la entrada del evento.\n' +
-        '¡Gracias por comprar en Planet Boletos!'
+        '¡Gracias por comprar en Planet Tickets!'
       );
     }
 
@@ -2536,7 +2634,7 @@
           Mientras tanto puedes descargar el QR y reenviarlo manualmente.
         `;
         // Abrir mailto de respaldo
-        const subject = encodeURIComponent(`Planet Boletos – Tu boleto ${order.folio}`);
+        const subject = encodeURIComponent(`Planet Tickets – Tu boleto ${order.folio}`);
         const body = encodeURIComponent(
 `Hola ${order.nombre},
 
@@ -2551,7 +2649,7 @@ Código QR: ${qrPublicUrl}
 
 Presenta este folio o el código QR en la entrada del evento.
 
-¡Gracias por comprar en Planet Boletos!`
+¡Gracias por comprar en Planet Tickets!`
         );
         // No abrimos mailto automáticamente para no molestar; el admin puede reenviar
         return;
@@ -2569,7 +2667,7 @@ Presenta este folio o el código QR en la entrada del evento.
         evento: order.evento || '',
         cantidad: String(order.cantidad || 1),
         total: String(order.total || 0),
-        fromName: opts.fromName || 'Planet Boletos',
+        fromName: opts.fromName || 'Planet Tickets',
         contact: opts.contact || '',
         message: opts.message || '',
         qrUrl: qrPublicUrl2
@@ -2986,11 +3084,11 @@ Presenta este folio o el código QR en la entrada del evento.
     }
 
     const EMAIL_DEFAULTS = {
-      fromName: 'Planet Boletos',
+      fromName: 'Planet Tickets',
       contact: 'contacto@planetboletos.com',
-      subjRecibida: 'Planet Boletos – Recibimos tu solicitud · {FOLIO}',
-      subjAutorizado: 'Planet Boletos – Tu boleto autorizado · {FOLIO}',
-      subjRechazado: 'Planet Boletos – No pudimos autorizar tu compra · {FOLIO}',
+      subjRecibida: 'Planet Tickets – Recibimos tu solicitud · {FOLIO}',
+      subjAutorizado: 'Planet Tickets – Tu boleto autorizado · {FOLIO}',
+      subjRechazado: 'Planet Tickets – No pudimos autorizar tu compra · {FOLIO}',
       msgRecibida: 'Estamos revisando tu comprobante de transferencia.',
       msgAutorizado: 'Conserva este correo para ingresar al evento. Presenta el código QR en la entrada.',
       msgRechazadoDefault: 'No se pudo verificar el comprobante de pago. Si ya realizaste la transferencia, responde este correo con el comprobante claro.',
@@ -3101,7 +3199,7 @@ Presenta este folio o el código QR en la entrada del evento.
       if (!phone) return;
       const d = phone.replace(/\D/g, '');
       const full = d.length === 10 ? '52' + d : d;
-      const msg = encodeURIComponent('✅ Prueba Planet Boletos\nSi recibes esto, el enlace wa.me funciona.');
+      const msg = encodeURIComponent('✅ Prueba Planet Tickets\nSi recibes esto, el enlace wa.me funciona.');
       window.open('https://wa.me/' + full + '?text=' + msg, '_blank');
     }
 
@@ -3167,30 +3265,46 @@ Presenta este folio o el código QR en la entrada del evento.
       if (!('serviceWorker' in navigator)) return;
       var isFile = location.protocol === 'file:';
       if (isFile) {
-        console.info('[Planet Boletos] Service Worker no se registra en file://. Usa un servidor local o HTTPS.');
+        console.info('[Planet Tickets] Service Worker no se registra en file://. Usa un servidor local o HTTPS.');
         return;
       }
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('./sw.js', { scope: './' })
           .then(function (reg) {
-            console.info('[Planet Boletos] SW registrado', reg.scope);
+            console.info('[Planet Tickets] SW registrado', reg.scope);
             if (reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
             reg.addEventListener('updatefound', function () {
               var nw = reg.installing;
               if (!nw) return;
               nw.addEventListener('statechange', function () {
                 if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-                  console.info('[Planet Boletos] Nueva versión en caché. Recarga para aplicar.');
+                  console.info('[Planet Tickets] Nueva versión en caché. Recarga para aplicar.');
                 }
               });
             });
           })
           .catch(function (err) {
-            console.warn('[Planet Boletos] SW no registrado:', err);
+            console.warn('[Planet Tickets] SW no registrado:', err);
           });
       });
     })();
   </script>
+
+
+
+<script>
+(function(){
+  var i = 0;
+  setInterval(function(){
+    i = (i + 1) % 3;
+    document.querySelectorAll('.logo-icon-wrap').forEach(function(wrap){
+      wrap.querySelectorAll('.logo-icon').forEach(function(el){
+        el.classList.toggle('active', Number(el.getAttribute('data-logo-i')) === i);
+      });
+    });
+  }, 4000);
+})();
+</script>
 
 </body>
 </html>
